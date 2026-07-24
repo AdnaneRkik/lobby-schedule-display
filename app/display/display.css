@@ -1,0 +1,317 @@
+/* Lobby display — Riverside Sports Design System V3, polish pass.
+   Gestalt: schedule is its own framed object (closure via shadow +
+   rounded card); active hour is anchored by a single brand-green
+   left bar that follows the wall clock; bookings sit on the card
+   surface with consistent breathing room. */
+
+* { box-sizing: border-box; }
+
+.display {
+  height: 100vh;
+  background: #f5f5f4;
+  font-family: var(--font-barlow-condensed), 'Oswald', system-ui, sans-serif;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =========================================================== */
+/* HEADER                                                      */
+/* =========================================================== */
+
+.brand-strip {
+  flex-shrink: 0;
+  padding: 18px 28px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+.brand-left { display: flex; align-items: center; gap: 28px; }
+
+.brand-logo {
+  display: block;
+  height: 64px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.big-date {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #111;
+  line-height: 1;
+  white-space: nowrap;
+}
+.big-clock {
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 800;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  color: #111;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* =========================================================== */
+/* SCHEDULE — framed card                                      */
+/* =========================================================== */
+
+.schedule {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  margin: 14px 18px 18px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  box-shadow:
+    0 6px 24px rgba(15, 23, 42, 0.05),
+    0 2px 6px rgba(15, 23, 42, 0.03);
+  overflow: hidden;
+}
+
+.gutter, .field-col {
+  display: flex; flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid #ececec;
+}
+.field-col:last-child { border-right: 0; }
+
+.gutter { background: #fafafa; }
+
+.gutter-head, .field-head {
+  height: 44px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #111;
+  padding: 0 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: #fafafa;
+  border-bottom: 1px solid #d4d4d4;
+}
+.field-col .field-head { background: #fff; }
+
+.gutter-body, .col-body {
+  flex: 1;
+  display: grid; grid-auto-rows: 1fr;
+  min-height: 0;
+  position: relative;
+}
+
+/* Hour labels in the gutter */
+.hour {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start;
+  padding: 6px 12px 0 14px;
+  border-top: 1px solid #ececec;
+}
+.hour:first-child { border-top: 0; }
+.hour .h-num {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #111;
+  line-height: 1;
+}
+
+/* Active hour — the one the wall clock is currently inside.
+   Live-red accents to match the NOW line/dot vocabulary. */
+.hour.active {
+  background: linear-gradient(to right, hsl(var(--live) / 0.10), hsl(var(--live) / 0.02) 100%);
+}
+.hour.active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: hsl(var(--live));
+}
+.hour.active .h-num { color: hsl(var(--live)); }
+
+/* Hour rows in field columns */
+.row-line {
+  position: relative;
+  border-top: 1px solid #ececec;
+}
+.row-line:first-child { border-top: 0; }
+.row-line::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: repeating-linear-gradient(to right, #e5e5e5 0 2px, transparent 2px 6px);
+}
+.row-line.active {
+  background: hsl(var(--live) / 0.06);
+}
+
+/* =========================================================== */
+/* BOOKINGS                                                    */
+/* =========================================================== */
+
+.booking {
+  position: absolute;
+  border-radius: 10px;
+  background: #fff;
+  border: 1.5px solid #111;
+  border-left-width: 5px;
+  padding: 10px 10px 6px 10px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+  container-type: size;
+  container-name: booking;
+}
+/* Non-short (stacked) cards: hide the time row when the card is
+   too short for both lines to render cleanly. The short variant
+   has its own width-based rule below. */
+@container booking (max-height: 50px) {
+  .booking:not(.short) .b-when { display: none; }
+}
+
+.booking .b-text {
+  display: flex; flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.booking .b-name {
+  font-size: clamp(22px, 1.7vw, 32px);
+  font-style: italic;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #111;
+  line-height: 1.05;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.booking .b-when {
+  margin-top: auto;
+  font-size: clamp(18px, 1.25vw, 22px);
+  font-weight: 600;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Status variants ------------------------------------------- */
+
+.booking.future {
+  background: #fff;
+  border-color: #111;
+}
+
+.booking.live {
+  background: #fde7e7;
+  border-color: #e02424;
+  border-width: 2px;
+  border-left-width: 5px;
+  z-index: 25;
+  box-shadow:
+    0 2px 4px rgba(224, 36, 36, 0.10),
+    0 4px 14px rgba(224, 36, 36, 0.10);
+}
+.booking.live .b-name { color: #b91c1c; }
+.booking.live .b-when { color: #b91c1c; }
+
+.booking.past {
+  background: #fafafa;
+  border-color: #d4d4d4;
+  border-left-width: 1.5px;
+  opacity: 0.68;
+  box-shadow: none;
+}
+.booking.past .b-name { color: #888; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.booking.past .b-when { color: #aaa; }
+
+.booking.merged { z-index: 6; }
+.booking.merged.live { z-index: 30; }
+
+/* Short variant (visible <=60 min) — name + time inline on one
+   row, regular font sizes. Whether the time row actually shows
+   is decided at runtime by BookingCard: if the name needs all
+   the available width (its scrollWidth exceeds clientWidth) the
+   time element is hidden via inline display: none. */
+.booking.short .b-text {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+  height: 100%;
+}
+.booking.short .b-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+  -webkit-line-clamp: unset;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.booking.short .b-when {
+  flex: 0 0 auto;
+  margin-top: 0;
+  white-space: nowrap;
+}
+/* Tight cards (visible <=45 min) shrink to 2px top/bottom padding;
+   46-60 min short cards keep the regular .booking padding. */
+.booking.tight {
+  padding: 2px 10px;
+}
+
+/* =========================================================== */
+/* FIELDS WRAPPER + MERGE LAYER + NOW LINE                     */
+/* =========================================================== */
+
+.fields {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  position: relative;
+}
+.merge-layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  display: flex; flex-direction: column;
+}
+.merge-head-spacer { height: 44px; flex-shrink: 0; }
+.merge-body {
+  flex: 1;
+  position: relative;
+}
+.merge-body .booking { pointer-events: auto; }
+
+.now-line {
+  /* Extend left across the 78px gutter so the line meets the
+     vertical bar on the active hour cell. */
+  position: absolute; left: -78px; right: 0;
+  height: 1.5px;
+  background: #e02424;
+  z-index: 20;
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(224, 36, 36, 0.4);
+}
+.now-line::before {
+  content: "";
+  position: absolute;
+  left: -4px; top: 50%;
+  transform: translateY(-50%);
+  width: 8px; height: 8px;
+  border-radius: 999px;
+  background: #e02424;
+  box-shadow: 0 0 6px rgba(224, 36, 36, 0.55);
+}

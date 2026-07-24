@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand palette: full forest-green family. Yellow removed entirely.
+       Live red is reserved for the NOW indicator and active bookings. */
+    --background: 137 25% 98%;
+    --foreground: 137 25% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 137 25% 10%;
+    --primary: 137 70% 18%;          /* deep forest, the logo color */
+    --primary-foreground: 0 0% 100%;
+    --primary-deep: 137 75% 12%;     /* near-black green for emphasis */
+    --primary-soft: 137 38% 88%;     /* hover / soft highlight */
+    --primary-tint: 137 28% 96%;     /* surface tint */
+    --secondary: 137 18% 94%;
+    --secondary-foreground: 137 35% 18%;
+    --muted: 137 12% 94%;
+    --muted-foreground: 137 10% 38%;
+    --accent: 137 50% 32%;           /* mid-green accent */
+    --accent-foreground: 0 0% 100%;
+    --border: 137 14% 88%;
+    --input: 137 14% 90%;
+    --ring: 137 70% 18%;
+    --live: 0 88% 52%;
+    --live-foreground: 0 0% 100%;
+    --emerald-600: 161 94% 30%;
+    --emerald-700: 160 84% 24%;
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: hsl(var(--border));
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  #__next, body > div {
+    height: 100%;
+  }
+}
+
+/* Subtle slash-pattern background art that echoes the diagonal logo motif.
+   Two layers stacked: a gentle radial green tint at top-left and a faint
+   repeating diagonal at the same angle as the brand mark. The pattern
+   reads as texture, not noise, at the 2-3% opacity range. */
+.display-canvas {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(ellipse 60% 50% at 0% 0%, hsl(var(--primary) / 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, hsl(var(--primary) / 0.05) 0%, transparent 55%),
+    repeating-linear-gradient(
+      -75deg,
+      transparent 0,
+      transparent 80px,
+      hsl(var(--primary) / 0.028) 80px,
+      hsl(var(--primary) / 0.028) 82px
+    );
+}
