@@ -20,11 +20,11 @@ Skedda stays the source of truth. The only integration points it offers are a re
 - **Auto-refresh** every couple of minutes, and a large clock and date for the lobby.
 - Designed for an always-on TV: high contrast, large type, no interaction needed.
 
-In the real build the grid was fed by the venue's Skedda iCal feed, parsed into a rolling window, deduplicated, with multi-space bookings split across the right columns. In this demo the same display renders **fabricated bookings** served by a local route (`app/api/bookings/window`), so it runs with no backend.
+In the real build the grid was fed by the venue's Skedda iCal feed, parsed into a rolling window, deduplicated, with multi-space bookings split across the right columns. In this version the same display renders **sample bookings** served by a local route (`app/api/bookings/window`), so it runs with no backend.
 
 ## The wider system (described, not included here)
 
-The same project also delivered an SMS pipeline, kept out of this demo repo:
+The same project also delivered an SMS pipeline, kept out of this repo:
 
 - A daily cron reads the day's bookings from the iCal feed, joins customer names to phone numbers from a Zapier-fed Google Sheet, and sends **one consolidated SMS per customer** via Twilio, with a daily summary email via Resend.
 - A weekly "open slots this week" message computes availability per field type (single / double / full field) and texts opt-in groups, with automatic STOP handling.
@@ -33,7 +33,7 @@ The same project also delivered an SMS pipeline, kept out of this demo repo:
 
 Next.js (App Router) · React · TypeScript · Tailwind CSS · Google Maps-free, iCal-driven. Backend (not in this repo): Node iCal parsing, Twilio, Resend, Google Sheets, Vercel Cron.
 
-## Run the demo
+## Run it
 
 ```bash
 pnpm install
